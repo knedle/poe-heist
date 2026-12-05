@@ -349,6 +349,11 @@
       entry.skill.forEach(skill => uniqueSkills.add(skill));
       entry.rogue.forEach(rogue => uniqueRogues.add(rogue));
     });
+    // Všechny joby a rogue se zobrazí vždy, i když je žádný sufix nepoužívá.
+    rewardData.forEach(entry => {
+      uniqueSkills.add(entry.skill);
+      entry.rogue.forEach(rogue => uniqueRogues.add(rogue));
+    });
 
     uniqueSkills.forEach(skill => {
       const label = document.createElement('div');

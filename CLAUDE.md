@@ -26,6 +26,8 @@ Stáhne herní data modů z RePoE (`https://repoe-fork.github.io/mods.json`, vyt
 5. `index.html` – `<span class="minimap_icon minimap_64 <klic>">` v „All Heist reward chests“
 6. `json/poe-heist.txt` – referenční seznam aktuálních sufixů (stránka ho nenačítá)
 
+Sloupce Skill a Rogue se skládají ze sufixů a navíc vždy ze všech záznamů v `poe-heist-reward.json`, takže vyřazení sufixu job ze stránky neschová.
+
 Název truhly ≠ klíč rewardu (Oils→`blight`, Breach Splinters→`breach`, Delirium Orbs→`delirium`). Konce řádků řeší git (`core.autocrlf`), v repu jsou LF.
 
 ## Ikony truhel (`img/Minimap_icons.png`)
