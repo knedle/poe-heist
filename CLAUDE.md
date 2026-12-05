@@ -46,3 +46,4 @@ Aktualizace z vlastní instalace PoE (potřebuje `pip install pyooz` kvůli Oodl
 ## Mody na broži (úvod stránky)
 
 Zdroj: RePoE `mods.json` + `base_items.json`. Brože (Silver/Golden/Enamel/Foliate Brooch, item class `HeistEquipmentReward`) mají tagy `heist_equipment_reward, heist_equipment, default`; mod (domain `heist_npc`, prefix/suffix) na ně padá podle **první** položky `spawn_weights`, jejíž tag brož má (váha 0 = nepadá). Stav 2026-12: prefixy Rarity, Rogue's Marker value of primary target, Job speed, time before Lockdown, Damage; sufixy 8× „Duplicate contained“ + Ring's Cut, Hiring Fee, Travel Fee. Quantity už nepadá (váha 0). Úvod stránky uvádí T1 hodnoty a ilvl (`required_level` nejvyššího tieru).
+Ve výchozím zobrazení úvodu jsou jen T1 affixy, o které jde (Rogue's Marker value, Job speed, Duplicate contained); ostatní mody brože jsou schované v `<details>` „show all brooch affixes“.
