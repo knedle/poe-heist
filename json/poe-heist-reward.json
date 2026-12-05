@@ -20,7 +20,7 @@
     "reward": [
       "uniques",
       "weapons",
-      "map_fragments"
+      "threads"
     ]
   },
   {
@@ -83,7 +83,7 @@
     ],
     "reward": [
       "currency",
-      "map_fragments",
+      "threads",
       "jewellery"
     ]
   },

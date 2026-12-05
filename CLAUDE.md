@@ -20,10 +20,21 @@ Stáhne herní data modů z RePoE (`https://repoe-fork.github.io/mods.json`, vyt
 ## Kde sedí jedna mechanika (při mazání/přidávání projít všechna místa)
 
 1. `json/poe-heist.json` – vlastní blok `{contained, reward, skill, rogue}`
-2. `json/poe-heist.json` – klíč rewardu v poli `reward` u „Threads (formerly Scarabs)“
+2. `json/poe-heist.json` – klíč rewardu v poli `reward` u „Threads (formerly Scarabs)“ (pozor: reward klíč `threads` = truhla Fragments/Threads, jiná věc než sufix Threads)
 3. `json/poe-heist-reward.json` – klíč rewardu u skillů
 4. `index.html` – CSS `.minimap_icon.<klic>`
 5. `index.html` – `<span class="minimap_icon minimap_64 <klic>">` v „All Heist reward chests“
 6. `json/poe-heist.txt` – referenční seznam aktuálních sufixů (stránka ho nenačítá)
 
 Název truhly ≠ klíč rewardu (Oils→`blight`, Breach Splinters→`breach`, Delirium Orbs→`delirium`). Soubory `index.html` a `json/poe-heist.txt` jsou v CRLF.
+
+## Ikony truhel (`img/Minimap_icons.png`)
+
+Sprite je **herní atlas minimapy** `art/2dart/minimap/player.dds` (896 px široký, mřížka 14 × 64 px), převedený do PNG. Ikona s indexem `i` z herní tabulky `data/minimapicons.datc64` leží na `x = (i % 14) * 64`, `y = (i // 14) * 64`. Truhly heistu jsou `RewardChest*` (indexy 541–566), např. `currency` = 542 `RewardChestCurrency`, `threads` = 554 `RewardChestFragment` (ve hře se typ `Fragments` zobrazuje jako „Threads“, viz `data/heistchestrewardtypes.datc64`).
+
+Aktualizace z vlastní instalace PoE (potřebuje `pip install pyooz` kvůli Oodle):
+- `tools/poeindex.py <scratch> "<PoE>/Bundles2/_.index.bin" <scratch>/poe1-index.json` – rozbalí index (cesta → bundle, offset, velikost),
+- `tools/bundle.py` (rozbalení `*.bundle.bin`), `tools/datc.py` (čtení `.datc64` tabulek) – použití viz historie commitu, který je přidal.
+- Pillow umí BC1/BC7 DDS; sRGB varianty (DXGI 72/78/99) přepsat v hlavičce na UNORM (−1).
+
+`data/` je v `.gitignore` – lokálně tam jsou vytažené obrázky (`data/extracted/index.html` = galerie), grafika GGG se do repa nedává.
