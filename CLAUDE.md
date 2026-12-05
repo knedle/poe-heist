@@ -26,14 +26,14 @@ Stáhne herní data modů z RePoE (`https://repoe-fork.github.io/mods.json`, vyt
 5. `index.html` – `<span class="minimap_icon minimap_64 <klic>">` v „All Heist reward chests“
 6. `json/poe-heist.txt` – referenční seznam aktuálních sufixů (stránka ho nenačítá)
 
-Název truhly ≠ klíč rewardu (Oils→`blight`, Breach Splinters→`breach`, Delirium Orbs→`delirium`). Soubory `index.html` a `json/poe-heist.txt` jsou v CRLF.
+Název truhly ≠ klíč rewardu (Oils→`blight`, Breach Splinters→`breach`, Delirium Orbs→`delirium`). Konce řádků řeší git (`core.autocrlf`), v repu jsou LF.
 
 ## Ikony truhel (`img/Minimap_icons.png`)
 
 Sprite je **herní atlas minimapy** `art/2dart/minimap/player.dds` (896 px široký, mřížka 14 × 64 px), převedený do PNG. Ikona s indexem `i` z herní tabulky `data/minimapicons.datc64` leží na `x = (i % 14) * 64`, `y = (i // 14) * 64`. Truhly heistu jsou `RewardChest*` (indexy 541–566), např. `currency` = 542 `RewardChestCurrency`, `threads` = 554 `RewardChestFragment` (ve hře se typ `Fragments` zobrazuje jako „Threads“, viz `data/heistchestrewardtypes.datc64`).
 
 Aktualizace z vlastní instalace PoE (potřebuje `pip install pyooz` kvůli Oodle):
-- `tools/poeindex.py <scratch> "<PoE>/Bundles2/_.index.bin" <scratch>/poe1-index.json` – rozbalí index (cesta → bundle, offset, velikost),
+- `python tools/poeindex.py tools "<PoE>/Bundles2/_.index.bin" <vystup>/poe1-index.json` (1. argument = složka s `bundle.py`) – rozbalí index (cesta → bundle, offset, velikost),
 - `tools/bundle.py` (rozbalení `*.bundle.bin`), `tools/datc.py` (čtení `.datc64` tabulek) – použití viz historie commitu, který je přidal.
 - Pillow umí BC1/BC7 DDS; sRGB varianty (DXGI 72/78/99) přepsat v hlavičce na UNORM (−1).
 
