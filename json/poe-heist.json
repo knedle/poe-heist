@@ -116,33 +116,16 @@
     "contained": "Threads (formerly Scarabs)",
     "note": "in the different reward chests fall the corresponding scarabs",
     "reward": [
-      "threads",
-      "uniques",
-      "breach",
-      "abyss",
-      "blight",
-      "legion",
-      "maps",
-      "essences",
-      "delirium"
+      "threads"
     ],
     "skill": [
       "Lockpicking",
-      "Deception",
-      "Agility",
-      "Brute Force",
-      "Engineering",
-      "Demolition",
-      "Trap Disarmament"
+      "Brute Force"
     ],
     "rogue": [
       "Karst, the Lockpick",
       "Tibbs, the Giant",
-      "Isla, the Engineer",
       "Tullina, the Catburglar",
-      "Niles, the Interrogator",
-      "Vinderi, the Dismantler",
-      "Gianna, the Master of Disguise",
       "Huck, the Soldier"
     ]
   }
