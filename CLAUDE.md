@@ -13,14 +13,14 @@ python tools/check-heist-mods.py
 Stáhne herní data modů z RePoE (`https://repoe-fork.github.io/mods.json`, vytažená z klienta PoE1), vypíše všechny sufixy `Heist Chests have a #% chance to Duplicate contained …`, jestli dnes padají (`spawn_weights` > 0), a porovná je se seznamem v `json/poe-heist.json`. Exit 0 = sedí.
 
 - **poewiki.net blokuje automatické stahování** (Anubis), nezkoušet; RePoE je spolehlivější a strojově čitelné.
-- **Pojmenování se mění, interní stat ne.** Vždy párovat podle statu (`heist_chests_double_<x>_%`), ne podle textu. Příklad: sufix „Scarabs“ se ve hře přejmenoval na **„Threads“**, stat zůstal `heist_chests_double_scarabs_%` → stejní rogue/skilly jako dřív Scarabs. V `poe-heist.json` je proto `"Threads (formerly Scarabs)"` (skript závorku ignoruje).
+- **Pojmenování se mění, interní stat ne.** Vždy párovat podle statu (`heist_chests_double_<x>_%`), ne podle textu. Příklad: sufix „Scarabs“ se ve hře přejmenoval na **„Threads“**, stat zůstal `heist_chests_double_scarabs_%` → stejní rogue/skilly jako dřív Scarabs. Scaraby z Heistu úplně zmizely (dřív padaly i z ligových truhel, ty už nejsou); Threads padají z truhly Threads (interně `Fragments`). Na stránce se o scarabech nepíše.
 - Legacy (váha 0, na nové itemy už nepadají, proto ze seznamu vyřazené): Breach Splinters, Legion Splinters, Map Fragments, Catalysts, Blighted Maps and Catalysts. Sextants už v datech nejsou vůbec.
 - Mapování sufix → skill/rogue a skill → typy reward truhel RePoE neobsahuje; bere se ze hry / wiki ručně.
 
 ## Kde sedí jedna mechanika (při mazání/přidávání projít všechna místa)
 
 1. `json/poe-heist.json` – vlastní blok `{contained, reward, skill, rogue}`
-2. `json/poe-heist.json` – klíč rewardu v poli `reward` u „Threads (formerly Scarabs)“ (pozor: reward klíč `threads` = truhla Fragments/Threads, jiná věc než sufix Threads)
+2. `json/poe-heist.json` – klíč rewardu v poli `reward` u „Threads“ (pozor: reward klíč `threads` = truhla Fragments/Threads, jiná věc než sufix Threads)
 3. `json/poe-heist-reward.json` – klíč rewardu u skillů
 4. `index.html` – CSS `.minimap_icon.<klic>`
 5. `index.html` – `<span class="minimap_icon minimap_64 <klic>">` v „All Heist reward chests“
