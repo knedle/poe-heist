@@ -111,6 +111,13 @@
       box-shadow: rgba(52, 152, 219, 0.4) 0px 0px 0px 2px;
     }
 
+    #allChests .minimap_icon {
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    #allChests .minimap_icon:hover { box-shadow: rgba(52, 152, 219, 0.4) 0px 0px 0px 2px; }
+    #allChests .minimap_icon.selected { box-shadow: #3498db 0px 0px 0px 3px; }
+
     #filterReset {
       margin: 10px 0;
       text-align: center;
@@ -216,7 +223,9 @@
 <hr>
 
 <h2>All Heist reward chests</h2>
+<p><small>Click a chest to show only the jobs and rogues that open it.</small></p>
 
+<div id="allChests">
 <span class="minimap_icon minimap_64 currency" title="currency"></span>
 <span class="minimap_icon minimap_64 divination_card" title="divination card"></span>
 <span class="minimap_icon minimap_64 maps" title="maps"></span>
@@ -231,6 +240,7 @@
 <span class="minimap_icon minimap_64 essences" title="essences"></span>
 <span class="minimap_icon minimap_64 gold" title="gold"></span>
 <span class="minimap_icon minimap_64 random" title="random"></span>
+</div>
 
 
 <script>
@@ -420,6 +430,25 @@
       rogueColumn.appendChild(label);
     });
 
+    // Klik na truhlu v "All Heist reward chests": nechá jen joby, které ji otevírají, a jejich rogue.
+    document.querySelectorAll('#allChests .minimap_icon').forEach(span => {
+      span.addEventListener('click', () => {
+        const reward = [...span.classList].find(c => c !== 'minimap_icon' && c !== 'minimap_64' && c !== 'selected');
+        const jobs = rewardData.filter(entry => entry.reward.includes(reward));
+        const skills = jobs.map(entry => entry.skill);
+        const rogues = new Set(jobs.flatMap(entry => entry.rogue));
+        skillColumn.querySelectorAll('.skill').forEach(div => {
+          div.classList.toggle('hidden', !skills.includes(div.querySelector('.title').textContent));
+        });
+        rogueColumn.querySelectorAll('.rogue').forEach(div => {
+          div.classList.toggle('hidden', !rogues.has(div.querySelector('.title').textContent));
+        });
+        document.querySelectorAll('#allChests .minimap_icon').forEach(s => s.classList.toggle('selected', s === span));
+        renderResetButton();
+        document.getElementById('columns').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
   }
 
 
@@ -437,6 +466,7 @@ function renderResetButton() {
 function resetSkillRogueFilter() {
   document.querySelectorAll('#skillColumn .skill, #rogueColumn .rogue')
     .forEach(div => div.classList.remove('hidden'));
+  document.querySelectorAll('#allChests .selected').forEach(s => s.classList.remove('selected'));
   document.getElementById('filterReset').innerHTML = '';
 }
 
