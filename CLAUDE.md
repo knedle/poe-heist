@@ -15,7 +15,9 @@ Stáhne herní data modů z RePoE (`https://repoe-fork.github.io/mods.json`, vyt
 - **poewiki.net blokuje automatické stahování** (Anubis), nezkoušet; RePoE je spolehlivější a strojově čitelné.
 - **Pojmenování se mění, interní stat ne.** Vždy párovat podle statu (`heist_chests_double_<x>_%`), ne podle textu. Příklad: sufix „Scarabs“ se ve hře přejmenoval na **„Threads“**, stat zůstal `heist_chests_double_scarabs_%` → stejní rogue/skilly jako dřív Scarabs. Scaraby z Heistu úplně zmizely (dřív padaly i z ligových truhel, ty už nejsou); Threads padají z truhly Threads (interně `Fragments`). Na stránce se o scarabech nepíše.
 - Legacy (váha 0, na nové itemy už nepadají, proto ze seznamu vyřazené): Breach Splinters, Legion Splinters, Map Fragments, Catalysts, Blighted Maps and Catalysts. Sextants už v datech nejsou vůbec.
-- Mapování sufix → skill/rogue a skill → typy reward truhel RePoE neobsahuje; bere se ze hry / wiki ručně.
+- Mapování **job → rogue a job → typy reward truhel** je v `json/poe-heist-reward.json` a generuje se **z herních tabulek** skriptem `tools/sync-from-game.py` (`HeistNPCs`, `HeistChestRewardTypes` – jen typ 1 s vahou > 0; váha 0 = truhla už nepadá, typ 2 = Grand Heist). Bez `--write` jen vypíše rozdíly. Nehádat z wiki ani z paměti.
+- Skilly/rogue u sufixu v `json/poe-heist.json` = joby, jejichž truhly obsahují reward klíč sufixu (a jejich rogue); po změně reward JSONu přepočítat.
+- Truhla Gold nemá na minimapě vlastní ikonu „truhla + obsah“; používá se ikona mincí `SanctumGoldConvert` (index 673) ze stejného atlasu.
 
 ## Kde sedí jedna mechanika (při mazání/přidávání projít všechna místa)
 

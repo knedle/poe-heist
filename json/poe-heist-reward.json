@@ -6,16 +6,16 @@
       "Tullina, the Catburglar"
     ],
     "reward": [
+      "currency",
       "armour",
-      "essences",
-      "currency"
+      "essences"
     ]
   },
   {
     "skill": "Brute Force",
     "rogue": [
-      "Tibbs, the Giant",
-      "Huck, the Soldier"
+      "Huck, the Soldier",
+      "Tibbs, the Giant"
     ],
     "reward": [
       "uniques",
@@ -43,48 +43,49 @@
       "Gianna, the Master of Disguise"
     ],
     "reward": [
-      "divination_card",
-      "armour"
+      "armour",
+      "gold",
+      "divination_card"
     ]
   },
   {
     "skill": "Demolition",
     "rogue": [
+      "Huck, the Soldier",
       "Tibbs, the Giant",
-      "Vinderi, the Dismantler",
-      "Huck, the Soldier"
+      "Vinderi, the Dismantler"
     ],
     "reward": [
-      "delirium",
+      "maps",
+      "random",
       "blight",
-      "random"
+      "delirium"
     ]
   },
   {
     "skill": "Engineering",
     "rogue": [
-      "Isla, the Engineer",
+      "Huck, the Soldier",
       "Vinderi, the Dismantler",
-      "Huck, the Soldier"
+      "Isla, the Engineer"
     ],
     "reward": [
-      "maps",
       "uniques",
-      "essences",
-      "random"
+      "maps",
+      "essences"
     ]
   },
   {
     "skill": "Lockpicking",
     "rogue": [
       "Karst, the Lockpick",
-      "Tullina, the Catburglar",
-      "Huck, the Soldier"
+      "Huck, the Soldier",
+      "Tullina, the Catburglar"
     ],
     "reward": [
       "currency",
-      "threads",
-      "jewellery"
+      "jewellery",
+      "threads"
     ]
   },
   {
@@ -95,25 +96,21 @@
       "Gianna, the Master of Disguise"
     ],
     "reward": [
-      "divination_card",
       "jewellery",
-      "random"
+      "divination_card"
     ]
   },
   {
     "skill": "Trap Disarmament",
     "rogue": [
-      "Isla, the Engineer",
+      "Vinderi, the Dismantler",
       "Tullina, the Catburglar",
-      "Vinderi, the Dismantler"
+      "Isla, the Engineer"
     ],
     "reward": [
       "armour",
       "weapons",
-      "breach",
-      "abyss",
-      "legion",
-      "talismans"
+      "gold"
     ]
   }
 ]

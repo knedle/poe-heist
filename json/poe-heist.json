@@ -90,12 +90,14 @@
       "maps"
     ],
     "skill": [
-      "Engineering"
+      "Engineering",
+      "Demolition"
     ],
     "rogue": [
       "Isla, the Engineer",
       "Vinderi, the Dismantler",
-      "Huck, the Soldier"
+      "Huck, the Soldier",
+      "Tibbs, the Giant"
     ]
   },
   {
