@@ -170,20 +170,20 @@
 <body>
 
 <div id="header-links">
-  <!-- <a href="https://poe-maps.3tecky.cz/">POE maps</a> -->
-  <a href="https://poe-armour.3tecky.cz/">POE armour</a> |
-  <a href="https://poe2-armour.3tecky.cz/">POE2 armour</a> |
+  <!-- <a href="https://poe-maps.3tecky.cz/">PoE maps</a> -->
+  <a href="https://poe-armour.3tecky.cz/">PoE armour</a> |
+  <a href="https://poe2-armour.3tecky.cz/">PoE2 armour</a> |
   <a href="https://le-endgame.3tecky.cz/">LE endgame helper</a> |
-  <a href="https://poe1-heist-replica-prices.onrender.com/">POE Heist item prices</a>
+  <a href="https://poe1-heist-replica-prices.onrender.com/">PoE Heist item prices</a>
 </div>
 
 
-<h1>Path of Exile - Heist Chests have a #% chance to Duplicate contained...</h1>
+<h1>Path of Exile – Heist brooch helper: "Heist Chests have a #% chance to Duplicate contained…"</h1>
 
 <div id="intro">
   <div id="intro-text">
-    <p>Help to find out if the brooch has the ideal combination for one of the rogues.<br>
-    Best - Tier 1 - affixes (value, item level needed):</p>
+    <p>Helps you check whether a brooch has the ideal affix combination for one of your rogues.<br>
+    Best (Tier 1) affixes – value and required item level:</p>
 
     <ul>
       <li>prefix - #% increased Rogue's Marker value of primary Heist Target - 23-25 (ilvl 82)</li>
@@ -201,8 +201,7 @@
         <li>suffix - #% reduced Travel Fee - 13-15 (ilvl 81)</li>
       </ul>
     </details>
-    <p><small>Breach Splinters, Legion Splinters and Map Fragments suffixes no longer roll on new items, so they are not listed.</small></p>
-  </div>
+      </div>
 
   <div id="rogue-progress">
     <h3>Progress</h3>
@@ -212,7 +211,7 @@
 </div>
 
 <div id="containedSection">
-  <h2>Contained</h2>
+  <h2>Duplicate contained</h2>
 </div>
 
 <div id="notes">
@@ -220,7 +219,7 @@
 
 <div id="columns">
   <div class="column" id="skillColumn">
-    <h2>Skill</h2>
+    <h2>Job</h2>
   </div>
 
   <div class="column" id="rogueColumn">
@@ -233,23 +232,23 @@
 <hr>
 
 <h2>All Heist reward chests</h2>
-<p><small>Click a chest to show only the jobs and rogues that open it.</small></p>
+<p><small>Click a chest to show only the jobs that open it and the rogues who can do those jobs.</small></p>
 
 <div id="allChests">
-<span class="minimap_icon minimap_64 currency" title="currency"></span>
-<span class="minimap_icon minimap_64 divination_card" title="divination card"></span>
-<span class="minimap_icon minimap_64 maps" title="maps"></span>
-<span class="minimap_icon minimap_64 threads" title="threads"></span>
-<span class="minimap_icon minimap_64 gems" title="gems"></span>
-<span class="minimap_icon minimap_64 uniques" title="uniques"></span>
-<span class="minimap_icon minimap_64 jewellery" title="jewellery"></span>
-<span class="minimap_icon minimap_64 armour" title="armour"></span>
-<span class="minimap_icon minimap_64 weapons" title="weapons"></span>
-<span class="minimap_icon minimap_64 delirium" title="delirium"></span>
-<span class="minimap_icon minimap_64 blight" title="blight"></span>
-<span class="minimap_icon minimap_64 essences" title="essences"></span>
-<span class="minimap_icon minimap_64 gold" title="gold"></span>
-<span class="minimap_icon minimap_64 random" title="random"></span>
+<span class="minimap_icon minimap_64 currency" title="Currency"></span>
+<span class="minimap_icon minimap_64 divination_card" title="Divination Cards"></span>
+<span class="minimap_icon minimap_64 maps" title="Maps"></span>
+<span class="minimap_icon minimap_64 threads" title="Threads"></span>
+<span class="minimap_icon minimap_64 gems" title="Gems"></span>
+<span class="minimap_icon minimap_64 uniques" title="Uniques"></span>
+<span class="minimap_icon minimap_64 jewellery" title="Accessories"></span>
+<span class="minimap_icon minimap_64 armour" title="Armour"></span>
+<span class="minimap_icon minimap_64 weapons" title="Weapons"></span>
+<span class="minimap_icon minimap_64 delirium" title="Delirium"></span>
+<span class="minimap_icon minimap_64 blight" title="Blight"></span>
+<span class="minimap_icon minimap_64 essences" title="Essences"></span>
+<span class="minimap_icon minimap_64 gold" title="Gold"></span>
+<span class="minimap_icon minimap_64 random" title="Generic"></span>
 </div>
 
 
@@ -276,9 +275,12 @@
 
 
     // Funkce pro vytvoření span elementu pro odměny
+    // Názvy typů reward truhel tak, jak je ukazuje hra.
+    const REWARD_NAMES = {"currency": "Currency", "divination_card": "Divination Cards", "maps": "Maps", "threads": "Threads", "gems": "Gems", "uniques": "Uniques", "jewellery": "Accessories", "armour": "Armour", "weapons": "Weapons", "delirium": "Delirium", "blight": "Blight", "essences": "Essences", "gold": "Gold", "random": "Generic"};
+
     function createRewardSpan(reward) {
       const spanElement = document.createElement('span');
-      spanElement.title = reward;
+      spanElement.title = REWARD_NAMES[reward] || reward;
       spanElement.classList.add('minimap_icon', 'minimap_64', reward);
       return spanElement;
     }
