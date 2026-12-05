@@ -1,0 +1,9 @@
+localhost spusten v
+cd C:\Users\lsevc
+
+pres prikaz
+http-server -p 8080 d:\Dropbox\www\poe-heist\
+
+najdu pak na:
+
+http://127.0.0.1:8080/index.htm

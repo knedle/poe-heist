@@ -1,0 +1,119 @@
+[
+  {
+    "skill": "Agility",
+    "rogue": [
+      "Karst, the Lockpick",
+      "Tullina, the Catburglar"
+    ],
+    "reward": [
+      "armour",
+      "essences",
+      "currency"
+    ]
+  },
+  {
+    "skill": "Brute Force",
+    "rogue": [
+      "Tibbs, the Giant",
+      "Huck, the Soldier"
+    ],
+    "reward": [
+      "uniques",
+      "weapons",
+      "map_fragments"
+    ]
+  },
+  {
+    "skill": "Counter-Thaumaturgy",
+    "rogue": [
+      "Niles, the Interrogator",
+      "Nenet, the Scout",
+      "Gianna, the Master of Disguise"
+    ],
+    "reward": [
+      "currency",
+      "gems",
+      "jewellery"
+    ]
+  },
+  {
+    "skill": "Deception",
+    "rogue": [
+      "Niles, the Interrogator",
+      "Gianna, the Master of Disguise"
+    ],
+    "reward": [
+      "divination_card",
+      "armour"
+    ]
+  },
+  {
+    "skill": "Demolition",
+    "rogue": [
+      "Tibbs, the Giant",
+      "Vinderi, the Dismantler",
+      "Huck, the Soldier"
+    ],
+    "reward": [
+      "delirium",
+      "blight",
+      "random"
+    ]
+  },
+  {
+    "skill": "Engineering",
+    "rogue": [
+      "Isla, the Engineer",
+      "Vinderi, the Dismantler",
+      "Huck, the Soldier"
+    ],
+    "reward": [
+      "maps",
+      "uniques",
+      "essences",
+      "random"
+    ]
+  },
+  {
+    "skill": "Lockpicking",
+    "rogue": [
+      "Karst, the Lockpick",
+      "Tullina, the Catburglar",
+      "Huck, the Soldier"
+    ],
+    "reward": [
+      "currency",
+      "map_fragments",
+      "jewellery"
+    ]
+  },
+  {
+    "skill": "Perception",
+    "rogue": [
+      "Karst, the Lockpick",
+      "Nenet, the Scout",
+      "Gianna, the Master of Disguise"
+    ],
+    "reward": [
+      "divination_card",
+      "jewellery",
+      "random"
+    ]
+  },
+  {
+    "skill": "Trap Disarmament",
+    "rogue": [
+      "Isla, the Engineer",
+      "Tullina, the Catburglar",
+      "Vinderi, the Dismantler"
+    ],
+    "reward": [
+      "armour",
+      "weapons",
+      "breach",
+      "abyss",
+      "legion",
+      "talismans"
+    ]
+  }
+]

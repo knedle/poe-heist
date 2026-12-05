@@ -1,0 +1,29 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Statická stránka (GitHub Pages, `https://knedle.github.io/poe-heist/`): helper pro výběr Heist brože v PoE1. Bez buildu; `index.html` načítá přes `fetch` `json/poe-heist.json` a `json/poe-heist-reward.json`, takže lokálně jen přes HTTP (`python -m http.server 8000`). Dřív běželo jako `poe-heist.3tecky.cz` (`index.htm`).
+
+## Ověření, že data odpovídají hře (zdroj pravdy)
+
+```
+python tools/check-heist-mods.py
+```
+
+Stáhne herní data modů z RePoE (`https://repoe-fork.github.io/mods.json`, vytažená z klienta PoE1), vypíše všechny sufixy `Heist Chests have a #% chance to Duplicate contained …`, jestli dnes padají (`spawn_weights` > 0), a porovná je se seznamem v `json/poe-heist.json`. Exit 0 = sedí.
+
+- **poewiki.net blokuje automatické stahování** (Anubis), nezkoušet; RePoE je spolehlivější a strojově čitelné.
+- **Pojmenování se mění, interní stat ne.** Vždy párovat podle statu (`heist_chests_double_<x>_%`), ne podle textu. Příklad: sufix „Scarabs“ se ve hře přejmenoval na **„Threads“**, stat zůstal `heist_chests_double_scarabs_%` → stejní rogue/skilly jako dřív Scarabs. V `poe-heist.json` je proto `"Threads (formerly Scarabs)"` (skript závorku ignoruje).
+- Legacy (váha 0, na nové itemy už nepadají, proto ze seznamu vyřazené): Breach Splinters, Legion Splinters, Map Fragments, Catalysts, Blighted Maps and Catalysts. Sextants už v datech nejsou vůbec.
+- Mapování sufix → skill/rogue a skill → typy reward truhel RePoE neobsahuje; bere se ze hry / wiki ručně.
+
+## Kde sedí jedna mechanika (při mazání/přidávání projít všechna místa)
+
+1. `json/poe-heist.json` – vlastní blok `{contained, reward, skill, rogue}`
+2. `json/poe-heist.json` – klíč rewardu v poli `reward` u „Threads (formerly Scarabs)“
+3. `json/poe-heist-reward.json` – klíč rewardu u skillů
+4. `index.html` – CSS `.minimap_icon.<klic>`
+5. `index.html` – `<span class="minimap_icon minimap_64 <klic>">` v „All Heist reward chests“
+6. `json/poe-heist.txt` – referenční seznam aktuálních sufixů (stránka ho nenačítá)
+
+Název truhly ≠ klíč rewardu (Oils→`blight`, Breach Splinters→`breach`, Delirium Orbs→`delirium`). Soubory `index.html` a `json/poe-heist.txt` jsou v CRLF.
